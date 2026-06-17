@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>วางแผนลดหย่อนภาษี 2569 | Tax Planner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --gold: #F5C842;
+    --gold-dim: #C9A227;
+    --gold-bg: rgba(245,200,66,0.08);
+    --gold-border: rgba(245,200,66,0.22);
+    --black: #0D0D0D;
+    --surface: #161616;
+    --surface2: #1E1E1E;
+    --surface3: #262626;
+    --text: #F0EDE4;
+    --text-muted: #8A8680;
+    --text-dim: #5A5752;
+    --green: #3DBA7A;
+    --green-bg: rgba(61,186,122,0.1);
+    --red: #E05C5C;
+    --red-bg: rgba(224,92,92,0.12);
+    --red-border: rgba(224,92,92,0.35);
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--black); color: var(--text); font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 15px; line-height: 1.6; }
+  body { min-height: 100vh; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-logo {
+    width: 28px; height: 28px; background: var(--gold); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 13px; color: #000; font-family: 'IBM Plex Mono', monospace;
+  }
+  .nav-name { font-size: 14px; font-weight: 500; color: var(--text); letter-spacing: 0.02em; }
+  .nav-badge {
+    font-size: 10px; font-weight: 500;
+    background: var(--gold-bg); color: var(--gold);
+    border: 1px solid var(--gold-border);
+    padding: 2px 8px; border-radius: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* HERO */
+  .hero { padding: 48px 24px 32px; max-width: 840px; margin: 0 auto; border-bottom: 1px solid var(--surface3); }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500;
+    color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 600; line-height: 1.25; color: var(--text); margin-bottom: 10px; }
+  .hero h1 span { color: var(--gold); }
+  .hero-desc { font-size: 14px; color: var(--text-muted); max-width: 480px; }
+
+  /* MAIN */
+  .main { max-width: 840px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* SECTION HEADERS */
+  .sec-head { display: flex; align-items: center; gap: 10px; padding: 28px 0 14px; }
+  .sec-num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500;
+    color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-border);
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sec-title { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* CARD */
+  .card { background: var(--surface); border: 1px solid var(--surface3); border-radius: var(--radius-lg); overflow: hidden; }
+  .card-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-bottom: 1px solid var(--surface3); gap: 12px;
+    transition: background 0.15s;
+  }
+  .card-row:last-child { border-bottom: none; }
+  .row-label { font-size: 14px; color: var(--text); }
+  .row-sub { font-size: 11px; color: var(--text-dim); margin-top: 2px; line-height: 1.5; }
+  .row-cond { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  .row-cond .tag {
+    display: inline-block; font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+    background: var(--surface3); color: var(--text-muted);
+    border: 1px solid var(--surface3); padding: 1px 6px; border-radius: 4px; margin-right: 4px;
+  }
+  .row-cond .tag.gold { background: var(--gold-bg); color: var(--gold-dim); border-color: var(--gold-border); }
+  .row-input-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  input[type="number"] {
+    background: var(--surface2); border: 1px solid var(--surface3); border-radius: var(--radius);
+    color: var(--text); font-family: 'IBM Plex Mono', monospace; font-size: 14px;
+    padding: 8px 12px; width: 150px; text-align: right;
+    transition: border-color 0.15s; -moz-appearance: textfield; appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus { outline: none; border-color: var(--gold); }
+  input[type="number"]:read-only { opacity: 0.5; cursor: default; }
+  .unit { font-size: 12px; color: var(--text-dim); }
+
+  /* GROUP HEAD */
+  .group-head {
+    padding: 10px 18px 8px; background: var(--surface2);
+    border-bottom: 1px solid var(--surface3);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px;
+  }
+  .group-name { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .group-note { font-size: 11px; color: var(--gold); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ROW STATES */
+  .row-active input[type="number"] { border-color: var(--gold-dim); background: rgba(245,200,66,0.06); }
+  .row-warn { background: var(--red-bg) !important; }
+  .row-warn input[type="number"] { border-color: var(--red-border) !important; background: rgba(224,92,92,0.08) !important; }
+  .row-warn .row-label { color: var(--red) !important; }
+  .warn-msg { font-size: 11px; color: var(--red); margin-top: 3px; display: none; }
+  .row-warn .warn-msg { display: block; }
+
+  /* RETIRE CAP BARS */
+  .cap-bar-wrap {
+    margin: 0; padding: 12px 18px; background: var(--surface2); border-top: 1px solid var(--surface3);
+  }
+  .cap-bar-row { margin-bottom: 10px; }
+  .cap-bar-row:last-child { margin-bottom: 0; }
+  .cap-bar-head { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .cap-bar-label { font-size: 12px; color: var(--text-muted); }
+  .cap-bar-val { font-size: 12px; font-weight: 500; font-family: 'IBM Plex Mono', monospace; color: var(--text); }
+  .bar-track { background: var(--surface3); border-radius: 4px; height: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s, background 0.3s; }
+
+  /* SUMMARY */
+  .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 4px; }
+  .sum-card { background: var(--surface); border: 1px solid var(--surface3); border-radius: var(--radius-lg); padding: 18px 20px; }
+  .sum-card.featured { border-color: var(--gold-dim); background: rgba(245,200,66,0.05); }
+  .sum-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .sum-val { font-size: 26px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; color: var(--text); line-height: 1; }
+  .sum-val.gold { color: var(--gold); }
+  .sum-val.green { color: var(--green); }
+  .sum-unit { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+  /* BREAKDOWN */
+  .breakdown-card { background: var(--surface); border: 1px solid var(--surface3); border-radius: var(--radius-lg); overflow: hidden; margin-top: 4px; }
+  .bk-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 18px; border-bottom: 1px solid var(--surface3); font-size: 13px; }
+  .bk-row:last-child { border-bottom: none; }
+  .bk-row.total-row { background: var(--surface2); font-weight: 500; font-size: 14px; }
+  .bk-label { color: var(--text-muted); }
+  .bk-val { font-family: 'IBM Plex Mono', monospace; color: var(--text); }
+  .bk-val.accent { color: var(--gold); }
+
+  /* LADDER */
+  .ladder { margin-top: 4px; display: flex; flex-direction: column; gap: 6px; }
+  .lad-row { display: flex; align-items: center; gap: 10px; }
+  .lad-range { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--text-dim); min-width: 148px; }
+  .lad-rate { font-size: 12px; min-width: 36px; font-weight: 500; color: var(--text-muted); }
+  .lad-track { flex: 1; background: var(--surface3); border-radius: 3px; height: 14px; overflow: hidden; }
+  .lad-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+  .lad-tax { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--text-dim); min-width: 100px; text-align: right; }
+  .lad-row.active .lad-range { color: var(--text); }
+  .lad-row.active .lad-rate { color: var(--gold); }
+  .lad-row.active .lad-tax { color: var(--gold); }
+  .exempt-pill { font-size: 10px; color: var(--green); background: var(--green-bg); padding: 1px 6px; border-radius: 10px; }
+
+  /* TIPS */
+  .tips { margin-top: 4px; display: flex; flex-direction: column; gap: 8px; }
+  .tip-item {
+    background: var(--surface); border: 1px solid var(--gold-border);
+    border-radius: var(--radius); padding: 12px 16px;
+    display: flex; align-items: flex-start; gap: 10px; font-size: 13px;
+  }
+  .tip-icon { color: var(--gold); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+  .tip-text { color: var(--text-muted); line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--surface3); padding: 24px;
+    text-align: center; font-size: 11px; color: var(--text-dim); line-height: 1.8;
+  }
+
+  /* ACTION BAR (export tools) */
+  .action-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-btn {
+    font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 11px 18px; border-radius: var(--radius); cursor: pointer;
+    border: 1px solid var(--gold-border); background: var(--gold-bg); color: var(--gold);
+    transition: background 0.15s; flex-shrink: 0;
+  }
+  .action-btn:hover { background: rgba(245,200,66,0.16); }
+  .action-btn.secondary { background: var(--surface2); color: var(--text); border-color: var(--surface3); }
+  .action-btn.secondary:hover { background: var(--surface3); }
+  .action-btn:disabled { opacity: 0.5; cursor: default; }
+  .email-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .email-row input[type="email"] {
+    background: var(--surface2); border: 1px solid var(--surface3); border-radius: var(--radius);
+    color: var(--text); font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 13px;
+    padding: 10px 12px; flex: 1; min-width: 200px;
+  }
+  .email-row input[type="email"]:focus { outline: none; border-color: var(--gold); }
+  .email-status { font-size: 12px; margin-top: 10px; display: none; line-height: 1.5; }
+  .email-status.show { display: block; }
+  .email-status.ok { color: var(--green); }
+  .email-status.err { color: var(--red); }
+  .config-note {
+    font-size: 11px; color: var(--text-dim); margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--surface3); line-height: 1.6;
+  }
+
+  /* PRINTABLE ACTION CARD — hidden on screen, shown only when printing */
+  .print-card { display: none; }
+
+  @media print {
+    body { background: #fff; }
+    .no-print, footer { display: none !important; }
+    .print-card { display: block !important; }
+  }
+
+  .pc-header { border-bottom: 3px solid #C9A227; padding-bottom: 14px; margin-bottom: 22px; }
+  .pc-title { font-size: 22px; font-weight: 600; color: #111; }
+  .pc-sub { font-size: 12px; color: #555; margin-top: 5px; }
+  .pc-section { margin-bottom: 20px; }
+  .pc-section-title {
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+    color: #8A6D1A; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 5px;
+  }
+  .pc-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; border-bottom: 1px dotted #e5e5e5; color: #222; }
+  .pc-row .pc-val { font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+  .pc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .pc-box { border: 1px solid #ddd; border-radius: 8px; padding: 12px 14px; }
+  .pc-box .pc-box-label { font-size: 10px; color: #777; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pc-box .pc-box-val { font-size: 19px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; margin-top: 4px; color: #111; }
+  .pc-tip { font-size: 12px; color: #333; padding: 6px 0; border-bottom: 1px dashed #eee; }
+  .pc-footer { margin-top: 26px; font-size: 10px; color: #999; border-top: 1px solid #ddd; padding-top: 10px; line-height: 1.6; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+    input[type="number"] { width: 120px; }
+    .lad-range { min-width: 110px; font-size: 10px; }
+  }
+  @media (max-width: 400px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    input[type="number"] { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="no-print">
+  <div class="nav-brand">
+    <div class="nav-logo">TX</div>
+    <span class="nav-name">Tax Planner</span>
+  </div>
+  <span class="nav-badge">ปีภาษี 2569</span>
+</nav>
+
+<div class="hero no-print">
+  <div class="hero-eyebrow">Personal Income Tax Planning</div>
+  <h1>วางแผนลดหย่อนภาษี<br>ปี <span>2569</span></h1>
+  <p class="hero-desc">คำนวณภาษีเงินได้บุคคลธรรมดา พร้อมแสดงรายการลดหย่อนที่ใช้ได้ทั้งหมด</p>
+</div>
+
+<div class="main">
+  <div class="no-print">
+
+  <!-- SECTION 1: INCOME -->
+  <div class="sec-head"><div class="sec-num">1</div><span class="sec-title">รายได้</span></div>
+  <div class="card">
+    <div class="card-row" id="row-income">
+      <div>
+        <div class="row-label">รายได้รวมทั้งปี</div>
+        <div class="row-sub">รวมเงินเดือน + โบนัส + เงินได้อื่น ๆ ตลอดปี (กรุณารวมยอดทั้งหมดก่อนกรอก)</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="income" value="600000" min="0" step="10000" oninput="calc()" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: DEDUCTIONS -->
+  <div class="sec-head"><div class="sec-num">2</div><span class="sec-title">ค่าลดหย่อน</span></div>
+
+  <!-- กลุ่ม 1: ส่วนตัวและครอบครัว -->
+  <div class="card" style="margin-bottom:12px;">
+    <div class="group-head"><span class="group-name">ส่วนตัวและครอบครัว</span></div>
+    <div class="card-row row-active" id="row-personal">
+      <div>
+        <div class="row-label">ลดหย่อนส่วนตัว</div>
+        <div class="row-sub">ได้รับอัตโนมัติทุกคน — ไม่มีเงื่อนไข</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="personal" value="60000" readonly />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-spouse">
+      <div>
+        <div class="row-label">คู่สมรส (ไม่มีเงินได้)</div>
+        <div class="row-sub">สูงสุด 60,000 บาท</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> คู่สมรสต้องไม่มีเงินได้ และจดทะเบียนสมรสถูกต้องตามกฎหมาย</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="spouse" value="0" min="0" max="60000" oninput="cap(this,60000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-child">
+      <div>
+        <div class="row-label">บุตร</div>
+        <div class="row-sub">คนที่ 1: 30,000 · คนที่ 2 ขึ้นไป (เกิดหลัง 2561): 60,000 บาท</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> อายุไม่เกิน 20 ปี หรือไม่เกิน 25 ปีหากกำลังศึกษา</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="child" value="0" min="0" step="30000" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-parent">
+      <div>
+        <div class="row-label">ดูแลบิดามารดา (อายุ 60+)</div>
+        <div class="row-sub">คนละ 30,000 · สูงสุด 4 คน (120,000 บาท)</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> บิดา/มารดามีเงินได้ไม่เกิน 30,000 บาท/ปี · ต้องมีหนังสือรับรอง (ลย.03)</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="parent" value="0" min="0" max="120000" oninput="cap(this,120000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-disabled">
+      <div>
+        <div class="row-label">ดูแลผู้พิการ / ทุพพลภาพ</div>
+        <div class="row-sub">คนละ 60,000 บาท</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> ต้องมีบัตรประจำตัวผู้พิการ · ผู้พิการต้องมีเงินได้ไม่เกิน 30,000 บาท/ปี</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="disabled" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- กลุ่ม 2: ประกัน -->
+  <div class="card" style="margin-bottom:12px;">
+    <div class="group-head"><span class="group-name">ประกันและสวัสดิการ</span></div>
+    <div class="card-row" id="row-sso">
+      <div>
+        <div class="row-label">ประกันสังคม</div>
+        <div class="row-sub">สูงสุด ~9,000 บาท/ปี</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> หักโดยอัตโนมัติจากเงินเดือน · ไม่ต้องถือครอง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="sso" value="9000" min="0" max="9000" oninput="cap(this,9000);calc()" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-life">
+      <div>
+        <div class="row-label">ประกันชีวิต</div>
+        <div class="row-sub">สูงสุด 100,000 บาท (รวมประกันสุขภาพไม่เกิน 100,000)</div>
+        <div class="row-cond"><span class="tag gold">ถือครอง</span> ต้องมีอายุกรมธรรม์ตั้งแต่ 10 ปีขึ้นไป</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="life" value="0" min="0" max="100000" oninput="cap(this,100000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-health">
+      <div>
+        <div class="row-label">ประกันสุขภาพตัวเอง</div>
+        <div class="row-sub">สูงสุด 25,000 บาท (รวมประกันชีวิตไม่เกิน 100,000)</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> ต้องเป็นประกันสุขภาพที่ได้รับความเห็นชอบจาก คปภ.</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="health" value="0" min="0" max="25000" oninput="cap(this,25000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-parenthealth">
+      <div>
+        <div class="row-label">ประกันสุขภาพบิดามารดา</div>
+        <div class="row-sub">สูงสุด 15,000 บาท (วงเงินแยกต่างหาก)</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> บิดา/มารดาต้องมีอายุ 60 ปีขึ้นไป · ครอบคลุมทั้งบิดาและมารดารวมกัน</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="parenthealth" value="0" min="0" max="15000" oninput="cap(this,15000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- กลุ่ม 3: เกษียณ -->
+  <div class="card" style="margin-bottom:12px;">
+    <div class="group-head">
+      <span class="group-name">การออมเพื่อเกษียณ</span>
+      <span class="group-note">รวม PVD+กบข.+RMF+SSF+กอช.+บำนาญ ≤ 500,000 บาท/ปี</span>
+    </div>
+    <div class="card-row" id="row-pvd">
+      <div>
+        <div class="row-label">กองทุนสำรองเลี้ยงชีพ (PVD)</div>
+        <div class="row-sub">ไม่เกิน 15% ของเงินได้ และ 500,000 บาท</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> หักอัตโนมัติตามที่นายจ้างกำหนด · ต้องอยู่ในกองทุนจนเกษียณหรือออกจากงาน</div>
+        <div class="warn-msg" id="warn-pvd">⚠ เกินวงเงินที่อนุญาต — ระบบจะคำนวณเฉพาะยอดที่ใช้ได้จริง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="pvd" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-gpf">
+      <div>
+        <div class="row-label">กบข. (กองทุนบำเหน็จบำนาญข้าราชการ)</div>
+        <div class="row-sub">ไม่เกิน 30% ของเงินได้ และ 500,000 บาท</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> สำหรับข้าราชการเท่านั้น · ต้องถือจนเกษียณหรือลาออกจากราชการ</div>
+        <div class="warn-msg" id="warn-gpf">⚠ เกินวงเงินที่อนุญาต — ระบบจะคำนวณเฉพาะยอดที่ใช้ได้จริง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="gpf" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-rmf">
+      <div>
+        <div class="row-label">กองทุน RMF</div>
+        <div class="row-sub">ไม่เกิน 30% ของเงินได้ และ 500,000 บาท</div>
+        <div class="row-cond"><span class="tag gold">ถือครอง</span> ถือต่อเนื่องอย่างน้อย 5 ปีนับแต่วันซื้อครั้งแรก · ขายได้เมื่ออายุ 55 ปีขึ้นไป · ต้องซื้อทุกปีหรือไม่เกิน 1 ปีเว้น</div>
+        <div class="warn-msg" id="warn-rmf">⚠ เกินวงเงินที่อนุญาต — ระบบจะคำนวณเฉพาะยอดที่ใช้ได้จริง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="rmf" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-ssf">
+      <div>
+        <div class="row-label">กองทุน SSF</div>
+        <div class="row-sub">ไม่เกิน 30% ของเงินได้ และ 200,000 บาท</div>
+        <div class="row-cond"><span class="tag gold">ถือครอง</span> ถือต่อเนื่องอย่างน้อย 10 ปีนับแต่วันซื้อ · ไม่บังคับซื้อทุกปี</div>
+        <div class="warn-msg" id="warn-ssf">⚠ เกินวงเงินที่อนุญาต — ระบบจะคำนวณเฉพาะยอดที่ใช้ได้จริง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="ssf" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-nsf">
+      <div>
+        <div class="row-label">กอช. (กองทุนการออมแห่งชาติ)</div>
+        <div class="row-sub">สูงสุด 30,000 บาท/ปี</div>
+        <div class="row-cond"><span class="tag gold">ถือครอง</span> ถือจนถึงอายุ 60 ปี · สำหรับแรงงานนอกระบบที่ไม่มีประกันสังคม</div>
+        <div class="warn-msg" id="warn-nsf">⚠ เกินวงเงินที่อนุญาต — ระบบจะคำนวณเฉพาะยอดที่ใช้ได้จริง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="nsf" value="0" min="0" max="30000" oninput="cap(this,30000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-pension">
+      <div>
+        <div class="row-label">ประกันชีวิตแบบบำนาญ</div>
+        <div class="row-sub">ไม่เกิน 15% ของเงินได้ และ 200,000 บาท</div>
+        <div class="row-cond"><span class="tag gold">ถือครอง</span> อายุกรมธรรม์ตั้งแต่ 10 ปีขึ้นไป · ต้องจ่ายผลประโยชน์เมื่ออายุไม่ต่ำกว่า 55–85 ปี</div>
+        <div class="warn-msg" id="warn-pension">⚠ เกินวงเงินที่อนุญาต — ระบบจะคำนวณเฉพาะยอดที่ใช้ได้จริง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="pension" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <!-- Thai ESG — วงเงินแยก -->
+    <div class="card-row" id="row-thaiesg">
+      <div>
+        <div class="row-label">กองทุน Thai ESG <span style="font-size:10px;background:rgba(61,186,122,0.15);color:#3DBA7A;padding:1px 7px;border-radius:10px;margin-left:6px;font-family:'IBM Plex Mono',monospace;">วงเงินแยก</span></div>
+        <div class="row-sub">ไม่เกิน 30% ของเงินได้ และ 300,000 บาท · <strong style="color:var(--green);">ไม่นับรวมในเพดาน 500,000</strong></div>
+        <div class="row-cond"><span class="tag gold">ถือครอง</span> ถืออย่างน้อย 5 ปีนับแต่วันซื้อ · ไม่บังคับซื้อทุกปี · เน้นลงทุนในบริษัทที่มี ESG Rating ดี</div>
+        <div class="warn-msg" id="warn-thaiesg">⚠ เกินวงเงินที่อนุญาต — ระบบจะคำนวณเฉพาะยอดที่ใช้ได้จริง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="thaiesg" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="cap-bar-wrap">
+      <div class="cap-bar-row">
+        <div class="cap-bar-head">
+          <span class="cap-bar-label">วงเงินกลุ่มเกษียณ (PVD+กบข.+RMF+SSF+กอช.+บำนาญ)</span>
+          <span class="cap-bar-val" id="retire-cap-text">0 / 500,000 บาท</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="retire-cap-fill" style="width:0%;background:var(--gold);"></div></div>
+      </div>
+      <div class="cap-bar-row">
+        <div class="cap-bar-head">
+          <span class="cap-bar-label">วงเงิน Thai ESG (แยกต่างหาก)</span>
+          <span class="cap-bar-val" id="esg-cap-text">0 / 300,000 บาท</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="esg-cap-fill" style="width:0%;background:var(--green);"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- กลุ่ม 4: บ้านและบริจาค -->
+  <div class="card" style="margin-bottom:12px;">
+    <div class="group-head"><span class="group-name">บ้านและการบริจาค</span></div>
+    <div class="card-row" id="row-mortgage">
+      <div>
+        <div class="row-label">ดอกเบี้ยกู้ซื้อ / สร้างบ้าน</div>
+        <div class="row-sub">สูงสุด 100,000 บาท/ปี</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> ต้องเป็นดอกเบี้ยที่จ่ายจริงในปีภาษีนั้น · ใช้ได้กับบ้านที่อยู่อาศัย ไม่ใช่เพื่อการลงทุน</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="mortgage" value="0" min="0" max="100000" oninput="cap(this,100000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-donate">
+      <div>
+        <div class="row-label">บริจาคทั่วไป</div>
+        <div class="row-sub">ไม่เกิน 10% ของเงินได้สุทธิ</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> ต้องบริจาคให้กับองค์กรสาธารณประโยชน์ที่ได้รับการรับรองจากกรมสรรพากร</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="donate" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-edudonate">
+      <div>
+        <div class="row-label">บริจาคเพื่อการศึกษา / กีฬา / สถานพยาบาลรัฐ</div>
+        <div class="row-sub">ลดหย่อนได้ 2 เท่าของที่บริจาคจริง · ไม่เกิน 10% ของเงินได้สุทธิ</div>
+        <div class="row-cond">
+          <span class="tag gold">2×</span>
+          ได้แก่ สถานศึกษา · สโมสรกีฬา / การแข่งขันกีฬา · <strong style="color:var(--text-muted);">โรงพยาบาลรัฐ / สถานพยาบาลของทางราชการ</strong>
+          <br><span class="tag" style="margin-top:3px;display:inline-block;">เงื่อนไข</span> กรอกยอดที่บริจาคจริง ระบบคำนวณ 2 เท่าให้อัตโนมัติ
+        </div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="edudonate" value="0" min="0" oninput="calc()" placeholder="ยอดที่บริจาคจริง" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- กลุ่ม 5: โครงการกระตุ้นเศรษฐกิจของรัฐ -->
+  <div class="card" style="margin-bottom:12px;">
+    <div class="group-head">
+      <span class="group-name">โครงการกระตุ้นเศรษฐกิจของรัฐ</span>
+      <span class="group-note" style="color:var(--green);">ตรวจสอบเงื่อนไขแต่ละโครงการก่อนใช้</span>
+    </div>
+    <div class="card-row" id="row-easyereceipt">
+      <div>
+        <div class="row-label">Easy e-Receipt <span style="font-size:10px;background:rgba(61,186,122,0.15);color:#3DBA7A;padding:1px 7px;border-radius:10px;margin-left:6px;font-family:'IBM Plex Mono',monospace;">โครงการรัฐ</span></div>
+        <div class="row-sub">ลดหย่อนได้ตามที่จ่ายจริง สูงสุดตามที่รัฐกำหนดในแต่ละรอบ (ปกติ 50,000 บาท)</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> ซื้อสินค้า/บริการจากร้านค้าที่จดทะเบียน VAT และออกใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice / e-Receipt) ในช่วงเวลาที่โครงการกำหนด</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="easyereceipt" value="0" min="0" max="50000" oninput="cap(this,50000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-thaidee">
+      <div>
+        <div class="row-label">เที่ยวดีมีคืน <span style="font-size:10px;background:rgba(61,186,122,0.15);color:#3DBA7A;padding:1px 7px;border-radius:10px;margin-left:6px;font-family:'IBM Plex Mono',monospace;">โครงการรัฐ</span></div>
+        <div class="row-sub">ลดหย่อนได้ตามที่จ่ายจริง สูงสุดตามที่รัฐกำหนด (ปกติ 15,000 บาท)</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> ค่าใช้จ่ายที่พัก / แพ็กเกจท่องเที่ยวในประเทศ ผ่านผู้ประกอบการที่จดทะเบียนในโครงการ ในช่วงเวลาที่กำหนด · ต้องมีใบกำกับภาษีอิเล็กทรอนิกส์</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="thaidee" value="0" min="0" max="15000" oninput="cap(this,15000);calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+    <div class="card-row" id="row-govstim-other">
+      <div>
+        <div class="row-label">โครงการรัฐอื่น ๆ</div>
+        <div class="row-sub">โครงการกระตุ้นเศรษฐกิจอื่นที่รัฐประกาศเพิ่มเติม</div>
+        <div class="row-cond"><span class="tag">เงื่อนไข</span> ตรวจสอบเงื่อนไขและช่วงเวลาจากประกาศกรมสรรพากรโดยตรง</div>
+      </div>
+      <div class="row-input-wrap">
+        <input type="number" id="govstim-other" value="0" min="0" oninput="calc()" placeholder="0" />
+        <span class="unit">บาท</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SUMMARY -->
+  <div class="sec-head"><div class="sec-num">3</div><span class="sec-title">สรุปผล</span></div>
+
+  <div class="summary-grid" style="margin-bottom:12px;">
+    <div class="sum-card featured">
+      <div class="sum-label">ภาษีที่ต้องชำระ</div>
+      <div class="sum-val gold" id="m-tax">—</div>
+      <div class="sum-unit">บาท / ปี</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">ประหยัดภาษีได้</div>
+      <div class="sum-val green" id="m-saved">—</div>
+      <div class="sum-unit">บาท เมื่อเทียบกับไม่วางแผน</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">อัตราภาษีที่แท้จริง</div>
+      <div class="sum-val" id="m-eff">—</div>
+      <div class="sum-unit">% ของเงินได้ทั้งปี</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">ลดหย่อนรวมทั้งหมด</div>
+      <div class="sum-val" id="m-deduct">—</div>
+      <div class="sum-unit">บาท</div>
+    </div>
+    <div class="sum-card" style="grid-column:1 / -1;">
+      <div class="sum-label">เงินลงทุนในกองทุน/เพื่อการเกษียณปีนี้</div>
+      <div class="sum-val green" id="m-invest">—</div>
+      <div class="sum-unit">บาท (PVD + กบข. + RMF + SSF + กอช. + บำนาญ + Thai ESG)</div>
+    </div>
+  </div>
+
+  <div class="breakdown-card" style="margin-bottom:12px;">
+    <div class="bk-row"><span class="bk-label">เงินได้ทั้งปี</span><span class="bk-val" id="s-income">—</span></div>
+    <div class="bk-row"><span class="bk-label">หักค่าใช้จ่าย 50% (ไม่เกิน 100,000)</span><span class="bk-val" id="s-expense">—</span></div>
+    <div class="bk-row"><span class="bk-label">หักค่าลดหย่อนรวม</span><span class="bk-val accent" id="s-deduct">—</span></div>
+    <div class="bk-row total-row"><span class="bk-label" style="color:var(--text);">เงินได้สุทธิ</span><span class="bk-val" id="s-net">—</span></div>
+  </div>
+
+  <!-- SECTION 4: LADDER -->
+  <div class="sec-head"><div class="sec-num">4</div><span class="sec-title">ขั้นบันไดภาษี</span></div>
+  <div class="ladder" id="ladder"></div>
+
+  <!-- SECTION 5: TIPS -->
+  <div id="tips-section" style="display:none;">
+    <div class="sec-head"><div class="sec-num">5</div><span class="sec-title">โอกาสลดหย่อนเพิ่มเติม</span></div>
+    <div class="tips" id="tips"></div>
+  </div>
+
+  </div><!-- /no-print -->
+
+  <!-- SECTION 6: EXPORT — PRINT, PDF & EMAIL -->
+  <div class="no-print">
+    <div class="sec-head"><div class="sec-num">6</div><span class="sec-title">ส่งออกแผน</span></div>
+    <div class="card" style="padding:18px;">
+      <div class="action-bar">
+        <button class="action-btn" onclick="printPlan()">🖨️ พิมพ์ใบสรุปแผน</button>
+        <button class="action-btn" onclick="savePDF()" id="save-pdf-btn">📄 บันทึก PDF</button>
+      </div>
+      <div class="email-row">
+        <input type="email" id="client-email" placeholder="อีเมลลูกค้า เช่น customer@email.com" />
+        <button class="action-btn secondary" id="send-email-btn" onclick="sendEmailPlan()">📧 ส่งแผนพร้อมแนบ PDF</button>
+      </div>
+      <div class="email-status" id="email-status"></div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE ACTION CARD (visible only when printing) -->
+  <div class="print-card" id="print-card"></div>
+
+</div>
+
+<footer class="no-print">
+  ข้อมูลเพื่อการวางแผนเบื้องต้นเท่านั้น ไม่ใช่คำแนะนำทางภาษีหรือการลงทุน<br>
+  กรุณาตรวจสอบกับผู้เชี่ยวชาญก่อนการตัดสินใจ · อัตราภาษีตามประกาศกรมสรรพากร ปีภาษี 2569
+</footer>
+
+<!-- PDF generation libraries -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbx8XPA5pJ6l1hM_L5UjcYcDe2iIl1KH7WZfWjlFMK6NvvWLU5tjfoAz0YnXBe39Y2Pt/exec';
+</script>
+
+<script>
+const BRACKETS = [
+  { from:0, to:150000, rate:0, label:'0–150,000' },
+  { from:150000, to:300000, rate:0.05, label:'150,001–300,000' },
+  { from:300000, to:500000, rate:0.10, label:'300,001–500,000' },
+  { from:500000, to:750000, rate:0.15, label:'500,001–750,000' },
+  { from:750000, to:1000000, rate:0.20, label:'750,001–1,000,000' },
+  { from:1000000, to:2000000, rate:0.25, label:'1,000,001–2,000,000' },
+  { from:2000000, to:5000000, rate:0.30, label:'2,000,001–5,000,000' },
+  { from:5000000, to:Infinity, rate:0.35, label:'5,000,001 ขึ้นไป' }
+];
+const BAR_COLORS = ['#2A2A2A','#2A4A2A','#2A5A3A','#2A6A48','#C9A227','#E0B830','#F5C842','#FFD966'];
+let lastResult = {};
+
+function fmt(n){ return Math.round(n).toLocaleString('th-TH'); }
+function cap(el,max){ if(parseFloat(el.value)>max) el.value=max; }
+function v(id){ return parseFloat(document.getElementById(id).value)||0; }
+function calcTax(net){
+  let tax=0; const detail=[];
+  for(const b of BRACKETS){
+    if(net<=b.from){detail.push({...b,taxable:0,tax:0});continue;}
+    const taxable=Math.min(net,b.to===Infinity?net:b.to)-b.from;
+    const t=taxable*b.rate; tax+=t;
+    detail.push({...b,taxable,tax:t});
+  }
+  return {tax,detail};
+}
+
+function setRowState(rowId, state){
+  const el=document.getElementById(rowId);
+  if(!el) return;
+  el.classList.remove('row-active','row-warn');
+  if(state==='active') el.classList.add('row-active');
+  if(state==='warn') el.classList.add('row-warn');
+}
+
+function setWarn(warnId, show){
+  const el=document.getElementById(warnId);
+  if(el) el.style.display=show?'block':'none';
+}
+
+function calc(){
+  const annualIncome=v('income');
+  const expense=Math.min(annualIncome*0.5,100000);
+  const netBeforeDeduct=annualIncome-expense;
+
+  const personal=60000;
+  const spouse=Math.min(v('spouse'),60000);
+  const child=v('child');
+  const parent=Math.min(v('parent'),120000);
+  const disabled=v('disabled');
+  const sso=Math.min(v('sso'),9000);
+  const lifeRaw=v('life'), healthRaw=v('health');
+  const lifeHealth=Math.min(lifeRaw+healthRaw,100000);
+  const parenthealth=Math.min(v('parenthealth'),15000);
+
+  // Retirement group — each has its own cap, then group capped at 500k
+  const pvdRaw=v('pvd'), pvdIndivCap=Math.min(netBeforeDeduct*0.15,500000);
+  const gpfRaw=v('gpf'), gpfIndivCap=Math.min(netBeforeDeduct*0.30,500000);
+  const rmfRaw=v('rmf'), rmfIndivCap=Math.min(netBeforeDeduct*0.30,500000);
+  const ssfRaw=v('ssf'), ssfIndivCap=Math.min(netBeforeDeduct*0.30,200000);
+  const nsfRaw=v('nsf');
+  const pensionRaw=v('pension'), pensionIndivCap=Math.min(netBeforeDeduct*0.15,200000);
+
+  const pvdCap=Math.min(pvdRaw,pvdIndivCap);
+  const gpfCap=Math.min(gpfRaw,gpfIndivCap);
+  const rmfCap=Math.min(rmfRaw,rmfIndivCap);
+  const ssfCap=Math.min(ssfRaw,ssfIndivCap);
+  const nsfCap=Math.min(nsfRaw,30000);
+  const pensionCap=Math.min(pensionRaw,pensionIndivCap);
+  const retireGroup=Math.min(pvdCap+gpfCap+rmfCap+ssfCap+nsfCap+pensionCap,500000);
+
+  // Thai ESG — separate cap, not counted in 500k group
+  const thaiesgRaw=v('thaiesg'), thaiesgIndivCap=Math.min(netBeforeDeduct*0.30,300000);
+  const thaiesgCap=Math.min(thaiesgRaw,thaiesgIndivCap);
+
+  const mortgage=Math.min(v('mortgage'),100000);
+
+  // Government stimulus projects
+  const easyereceipt=Math.min(v('easyereceipt'),50000);
+  const thaidee=Math.min(v('thaidee'),15000);
+  const govstimOther=v('govstim-other');
+  const govstimTotal=easyereceipt+thaidee+govstimOther;
+
+  const preDonatNet=Math.max(netBeforeDeduct-(personal+spouse+child+parent+disabled+sso+lifeHealth+parenthealth+retireGroup+thaiesgCap+mortgage+govstimTotal),0);
+  const donateMax=preDonatNet*0.10;
+  const donate=Math.min(v('donate'),donateMax);
+  const edudonate=Math.min(v('edudonate')*2,donateMax);
+
+  const totalDeduct=personal+spouse+child+parent+disabled+sso+lifeHealth+parenthealth+retireGroup+thaiesgCap+mortgage+govstimTotal+donate+edudonate;
+  const netIncome=Math.max(annualIncome-expense-totalDeduct,0);
+
+  const {tax,detail}=calcTax(netIncome);
+  const noDeductNet=Math.max(annualIncome-expense-personal-sso,0);
+  const noDeductTax=calcTax(noDeductNet).tax;
+  const saved=Math.max(noDeductTax-tax,0);
+  const effRate=annualIncome>0?(tax/annualIncome*100):0;
+
+  document.getElementById('s-income').textContent=fmt(annualIncome)+' บาท';
+  document.getElementById('s-expense').textContent='−'+fmt(expense)+' บาท';
+  document.getElementById('s-deduct').textContent='−'+fmt(totalDeduct)+' บาท';
+  document.getElementById('s-net').textContent=fmt(netIncome)+' บาท';
+  document.getElementById('m-tax').textContent=fmt(tax);
+  document.getElementById('m-eff').textContent=effRate.toFixed(2);
+  document.getElementById('m-deduct').textContent=fmt(totalDeduct);
+  document.getElementById('m-saved').textContent=fmt(saved);
+
+  const investTotal=pvdRaw+gpfRaw+rmfRaw+ssfRaw+nsfRaw+pensionRaw+thaiesgRaw;
+  document.getElementById('m-invest').textContent=fmt(investTotal);
+
+  // Retire group progress bar
+  const retirePct=Math.min(retireGroup/500000*100,100);
+  const capFill=document.getElementById('retire-cap-fill');
+  const capText=document.getElementById('retire-cap-text');
+  capFill.style.width=retirePct.toFixed(1)+'%';
+  capFill.style.background=retirePct>=100?'#E05C5C':'#F5C842';
+  capText.textContent=fmt(retireGroup)+' / 500,000 บาท';
+  capText.style.color=retirePct>=100?'#E05C5C':'';
+
+  // Thai ESG progress bar
+  const esgPct=thaiesgIndivCap>0?Math.min(thaiesgCap/300000*100,100):0;
+  const esgFill=document.getElementById('esg-cap-fill');
+  const esgText=document.getElementById('esg-cap-text');
+  esgFill.style.width=esgPct.toFixed(1)+'%';
+  esgFill.style.background=esgPct>=100?'#E05C5C':'#3DBA7A';
+  esgText.textContent=fmt(thaiesgCap)+' / 300,000 บาท';
+  esgText.style.color=esgPct>=100?'#E05C5C':'';
+
+  // Row states & warnings
+  setRowState('row-personal','active');
+  setRowState('row-spouse', v('spouse')>0?'active':'');
+  setRowState('row-child', v('child')>0?'active':'');
+  setRowState('row-parent', v('parent')>0?'active':'');
+  setRowState('row-disabled', v('disabled')>0?'active':'');
+  setRowState('row-sso', sso>0?'active':'');
+  setRowState('row-life', lifeRaw>0?'active':'');
+  setRowState('row-health', healthRaw>0?'active':'');
+  setRowState('row-parenthealth', v('parenthealth')>0?'active':'');
+  setRowState('row-mortgage', mortgage>0?'active':'');
+  setRowState('row-donate', donate>0?'active':'');
+  setRowState('row-edudonate', v('edudonate')>0?'active':'');
+  setRowState('row-easyereceipt', easyereceipt>0?'active':'');
+  setRowState('row-thaidee', thaidee>0?'active':'');
+  setRowState('row-govstim-other', govstimOther>0?'active':'');
+
+  // Retire rows: warn if raw > individual cap, active if used
+  function retireRowState(rowId, warnId, raw, indivCap, used){
+    if(raw>indivCap){ setRowState(rowId,'warn'); setWarn(warnId,true); }
+    else if(used>0){ setRowState(rowId,'active'); setWarn(warnId,false); }
+    else { setRowState(rowId,''); setWarn(warnId,false); }
+  }
+  retireRowState('row-pvd','warn-pvd',pvdRaw,pvdIndivCap,pvdCap);
+  retireRowState('row-gpf','warn-gpf',gpfRaw,gpfIndivCap,gpfCap);
+  retireRowState('row-rmf','warn-rmf',rmfRaw,rmfIndivCap,rmfCap);
+  retireRowState('row-ssf','warn-ssf',ssfRaw,ssfIndivCap,ssfCap);
+  retireRowState('row-nsf','warn-nsf',nsfRaw,30000,nsfCap);
+  retireRowState('row-pension','warn-pension',pensionRaw,pensionIndivCap,pensionCap);
+  retireRowState('row-thaiesg','warn-thaiesg',thaiesgRaw,thaiesgIndivCap,thaiesgCap);
+
+  // Ladder
+  let activeBracket=-1;
+  for(let i=0;i<detail.length;i++) if(detail[i].taxable>0) activeBracket=i;
+  const maxBracketTax=Math.max(...detail.map(d=>d.tax),1);
+  let ladderHTML='';
+  for(let i=0;i<detail.length;i++){
+    const b=detail[i];
+    const isActive=b.taxable>0;
+    const isCurrent=i===activeBracket;
+    const barW=isActive?Math.round(b.tax/maxBracketTax*100):0;
+    const rateLabel=b.rate===0
+      ?`<span class="exempt-pill">ยกเว้น</span>`
+      :`<span>${(b.rate*100).toFixed(0)}%</span>`;
+    const taxLabel=isActive?`+${fmt(b.tax)} บาท`:'—';
+    ladderHTML+=`<div class="lad-row ${isCurrent?'active':''}">
+      <span class="lad-range">${b.label}</span>
+      <span class="lad-rate">${rateLabel}</span>
+      <div class="lad-track"><div class="lad-fill" style="width:${barW}%;background:${BAR_COLORS[i]};"></div></div>
+      <span class="lad-tax">${taxLabel}</span>
+    </div>`;
+  }
+  document.getElementById('ladder').innerHTML=ladderHTML;
+
+  // Tips
+  const tips=[];
+  if(v('life')===0) tips.push('ยังไม่ได้ใช้ประกันชีวิต — ลดหย่อนได้สูงสุด 100,000 บาท/ปี (ต้องอายุกรมธรรม์ ≥ 10 ปี)');
+  if(v('rmf')===0&&v('ssf')===0&&v('thaiesg')===0) tips.push('ยังไม่ลงทุนกองทุนลดหย่อน — RMF, SSF, หรือ Thai ESG เหมาะสำหรับวางแผนเกษียณควบคู่กับลดภาษี');
+  if(v('thaiesg')===0) tips.push('Thai ESG มีวงเงินแยก 300,000 บาท ไม่กระทบเพดาน 500,000 — ซื้อแล้วถือ 5 ปีเท่านั้น ไม่บังคับซื้อทุกปี');
+  if(v('mortgage')===0) tips.push('มีสินเชื่อบ้าน? ดอกเบี้ยลดหย่อนได้สูงสุด 100,000 บาท/ปี');
+  const retireRemain=500000-retireGroup;
+  if(retireGroup>0&&retireRemain>5000) tips.push(`วงเงินกลุ่มเกษียณยังเหลืออีก ${fmt(retireRemain)} บาท — พิจารณา RMF หรือ SSF เพิ่มเติม`);
+
+  const tipsSec=document.getElementById('tips-section');
+  const tipsEl=document.getElementById('tips');
+  if(tips.length>0){
+    tipsSec.style.display='';
+    tipsEl.innerHTML=tips.map(t=>`<div class="tip-item"><span class="tip-icon">◈</span><span class="tip-text">${t}</span></div>`).join('');
+  } else {
+    tipsSec.style.display='none';
+  }
+
+  // Build deduction items list (only items actually in use) for the action card / email export
+  const items=[];
+  items.push({label:'ลดหย่อนส่วนตัว',amount:personal});
+  if(spouse>0) items.push({label:'คู่สมรส (ไม่มีเงินได้)',amount:spouse});
+  if(child>0) items.push({label:'บุตร',amount:child});
+  if(parent>0) items.push({label:'ดูแลบิดามารดา',amount:parent});
+  if(disabled>0) items.push({label:'ดูแลผู้พิการ / ทุพพลภาพ',amount:disabled});
+  if(sso>0) items.push({label:'ประกันสังคม',amount:sso});
+  if(lifeHealth>0) items.push({label:'ประกันชีวิต + ประกันสุขภาพตัวเอง',amount:lifeHealth});
+  if(parenthealth>0) items.push({label:'ประกันสุขภาพบิดามารดา',amount:parenthealth});
+  if(pvdCap>0) items.push({label:'กองทุนสำรองเลี้ยงชีพ (PVD)',amount:pvdCap});
+  if(gpfCap>0) items.push({label:'กบข.',amount:gpfCap});
+  if(rmfCap>0) items.push({label:'กองทุน RMF',amount:rmfCap});
+  if(ssfCap>0) items.push({label:'กองทุน SSF',amount:ssfCap});
+  if(nsfCap>0) items.push({label:'กอช.',amount:nsfCap});
+  if(pensionCap>0) items.push({label:'ประกันชีวิตแบบบำนาญ',amount:pensionCap});
+  if(thaiesgCap>0) items.push({label:'กองทุน Thai ESG',amount:thaiesgCap});
+  if(mortgage>0) items.push({label:'ดอกเบี้ยกู้ซื้อ / สร้างบ้าน',amount:mortgage});
+  if(easyereceipt>0) items.push({label:'Easy e-Receipt',amount:easyereceipt});
+  if(thaidee>0) items.push({label:'เที่ยวดีมีคืน',amount:thaidee});
+  if(govstimOther>0) items.push({label:'โครงการรัฐอื่น ๆ',amount:govstimOther});
+  if(donate>0) items.push({label:'บริจาคทั่วไป',amount:donate});
+  if(edudonate>0) items.push({label:'บริจาคการศึกษา / กีฬา / สถานพยาบาลรัฐ (2 เท่า)',amount:edudonate});
+
+  lastResult = {
+    date: new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'}),
+    annualIncome, totalDeduct, netIncome, tax, saved, effRate, investTotal,
+    easyereceipt, thaidee, govstimOther, govstimTotal,
+    items, tips
+  };
+}
+
+calc();
+
+// ===== EXPORT: PRINTABLE ACTION CARD =====
+function renderPrintCard(){
+  const r = lastResult;
+  const itemsHTML = r.items.map(it =>
+    `<div class="pc-row"><span>${it.label}</span><span class="pc-val">${fmt(it.amount)} บาท</span></div>`
+  ).join('');
+  const tipsHTML = r.tips.length
+    ? r.tips.map(t => `<div class="pc-tip">• ${t}</div>`).join('')
+    : '<div class="pc-tip">ใช้สิทธิลดหย่อนเต็มเพดานในส่วนที่กรอกไว้แล้ว</div>';
+
+  document.getElementById('print-card').innerHTML = `
+    <div class="pc-header">
+      <div class="pc-title">สรุปแผนวางแผนภาษี ปี 2569</div>
+      <div class="pc-sub">จัดทำเมื่อ ${r.date} · ข้อมูลเพื่อการวางแผนเบื้องต้น ไม่ใช่คำแนะนำทางภาษีหรือการลงทุน</div>
+    </div>
+    <div class="pc-section">
+      <div class="pc-section-title">ภาพรวม</div>
+      <div class="pc-grid">
+        <div class="pc-box"><div class="pc-box-label">ภาษีที่ต้องชำระ</div><div class="pc-box-val">${fmt(r.tax)} บาท</div></div>
+        <div class="pc-box"><div class="pc-box-label">ประหยัดภาษีได้</div><div class="pc-box-val">${fmt(r.saved)} บาท</div></div>
+        <div class="pc-box"><div class="pc-box-label">เงินได้รวมทั้งปี</div><div class="pc-box-val">${fmt(r.annualIncome)} บาท</div></div>
+        <div class="pc-box"><div class="pc-box-label">ลดหย่อนรวม</div><div class="pc-box-val">${fmt(r.totalDeduct)} บาท</div></div>
+      </div>
+    </div>
+    <div class="pc-section">
+      <div class="pc-section-title">รายการลดหย่อนที่ใช้</div>
+      ${itemsHTML}
+    </div>
+    <div class="pc-section">
+      <div class="pc-section-title">เงินลงทุนในกองทุน / เพื่อการเกษียณปีนี้</div>
+      <div class="pc-row"><span>รวม PVD + กบข. + RMF + SSF + กอช. + บำนาญ + Thai ESG</span><span class="pc-val">${fmt(r.investTotal)} บาท</span></div>
+    </div>
+    <div class="pc-section">
+      <div class="pc-section-title">โอกาสลดหย่อนเพิ่มเติม</div>
+      ${tipsHTML}
+    </div>
+    <div class="pc-footer">
+      เอกสารนี้จัดทำเพื่อการวางแผนเบื้องต้นเท่านั้น ไม่ใช่คำแนะนำทางภาษีหรือการลงทุน กรุณาตรวจสอบกับผู้เชี่ยวชาญก่อนการตัดสินใจ<br>
+      อัตราภาษีตามประกาศกรมสรรพากร ปีภาษี 2569
+    </div>
+  `;
+}
+
+function printPlan(){
+  renderPrintCard();
+  window.print();
+}
+
+// ===== PDF GENERATION via html2canvas (รองรับภาษาไทย 100%) =====
+
+// สร้าง HTML ของ PDF card แบบ light mode สำหรับ render
+function buildPDFCardHTML(){
+  const r = lastResult;
+  const itemsRows = r.items.map(it =>
+    `<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:12px;color:#333">${it.label}</td>
+         <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-family:monospace;color:#8A6D1A">${fmt(it.amount)} บาท</td></tr>`
+  ).join('');
+
+  const govBlock = r.govstimTotal > 0 ? `
+    <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:6px;padding:10px 14px;margin-bottom:12px;">
+      <div style="font-size:11px;font-weight:600;color:#2e7d32;margin-bottom:6px;">โครงการกระตุ้นเศรษฐกิจของรัฐ — รวม ${fmt(r.govstimTotal)} บาท</div>
+      ${r.easyereceipt>0?`<div style="font-size:11px;color:#388e3c;display:flex;justify-content:space-between"><span>Easy e-Receipt</span><span>${fmt(r.easyereceipt)} บาท</span></div>`:''}
+      ${r.thaidee>0?`<div style="font-size:11px;color:#388e3c;display:flex;justify-content:space-between"><span>เที่ยวดีมีคืน</span><span>${fmt(r.thaidee)} บาท</span></div>`:''}
+      ${r.govstimOther>0?`<div style="font-size:11px;color:#388e3c;display:flex;justify-content:space-between"><span>โครงการรัฐอื่น ๆ</span><span>${fmt(r.govstimOther)} บาท</span></div>`:''}
+    </div>` : '';
+
+  const tipsBlock = r.tips.length
+    ? r.tips.map(t=>`<div style="font-size:11px;color:#555;padding:3px 0;border-bottom:1px dotted #ddd">◈ ${t}</div>`).join('')
+    : `<div style="font-size:11px;color:#555">ใช้สิทธิลดหย่อนเต็มเพดานในส่วนที่กรอกไว้แล้ว</div>`;
+
+  return `
+  <div id="pdf-render-target" style="width:794px;background:#fff;padding:40px 48px;font-family:'IBM Plex Sans Thai',Sarabun,sans-serif;box-sizing:border-box;">
+    <div style="border-bottom:3px solid #C9A227;padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:22px;font-weight:700;color:#111">สรุปแผนวางแผนภาษี ปี 2569</div>
+        <div style="font-size:11px;color:#777;margin-top:4px">จัดทำเมื่อ ${r.date} · ข้อมูลเพื่อการวางแผนเบื้องต้น ไม่ใช่คำแนะนำทางภาษีหรือการลงทุน</div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:#8A6D1A">Tax Planner</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px">
+      <div style="border:1px solid #ddd;border-radius:8px;padding:12px;background:#fffbf0">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.04em">ภาษีที่ต้องชำระ</div>
+        <div style="font-size:20px;font-weight:700;color:#C9A227;margin-top:4px;font-family:monospace">${fmt(r.tax)}</div>
+        <div style="font-size:10px;color:#aaa">บาท</div>
+      </div>
+      <div style="border:1px solid #ddd;border-radius:8px;padding:12px">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.04em">ประหยัดภาษีได้</div>
+        <div style="font-size:20px;font-weight:700;color:#2e7d32;margin-top:4px;font-family:monospace">${fmt(r.saved)}</div>
+        <div style="font-size:10px;color:#aaa">บาท</div>
+      </div>
+      <div style="border:1px solid #ddd;border-radius:8px;padding:12px">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.04em">ลดหย่อนรวม</div>
+        <div style="font-size:20px;font-weight:700;color:#333;margin-top:4px;font-family:monospace">${fmt(r.totalDeduct)}</div>
+        <div style="font-size:10px;color:#aaa">บาท</div>
+      </div>
+      <div style="border:1px solid #ddd;border-radius:8px;padding:12px">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.04em">อัตราภาษีที่แท้จริง</div>
+        <div style="font-size:20px;font-weight:700;color:#333;margin-top:4px;font-family:monospace">${r.effRate.toFixed(2)}%</div>
+        <div style="font-size:10px;color:#aaa">ของเงินได้ทั้งปี</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;font-size:12px">
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #eee"><span style="color:#666">เงินได้รวมทั้งปี</span><span style="font-family:monospace;color:#333">${fmt(r.annualIncome)} บาท</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #eee"><span style="color:#666">เงินได้สุทธิ</span><span style="font-family:monospace;color:#333">${fmt(r.netIncome)} บาท</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #eee"><span style="color:#666">ลงทุนกองทุนรวม</span><span style="font-family:monospace;color:#333">${fmt(r.investTotal)} บาท</span></div>
+    </div>
+
+    ${govBlock}
+
+    <div style="margin-bottom:16px">
+      <div style="font-size:12px;font-weight:600;color:#8A6D1A;border-bottom:1px solid #ddd;padding-bottom:5px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">รายการลดหย่อนที่ใช้</div>
+      <table style="width:100%;border-collapse:collapse">${itemsRows}</table>
+    </div>
+
+    ${r.tips.length ? `<div style="margin-bottom:16px">
+      <div style="font-size:12px;font-weight:600;color:#8A6D1A;border-bottom:1px solid #ddd;padding-bottom:5px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">โอกาสลดหย่อนเพิ่มเติม</div>
+      ${tipsBlock}
+    </div>` : ''}
+
+    <div style="margin-top:24px;padding-top:10px;border-top:1px solid #ddd;font-size:9px;color:#aaa;text-align:center;line-height:1.7">
+      เอกสารนี้จัดทำเพื่อการวางแผนเบื้องต้นเท่านั้น ไม่ใช่คำแนะนำทางภาษีหรือการลงทุน กรุณาตรวจสอบกับผู้เชี่ยวชาญก่อนการตัดสินใจ<br>
+      อัตราภาษีตามประกาศกรมสรรพากร ปีภาษี 2569 · Tax Planner 2569
+    </div>
+  </div>`;
+}
+
+// แปลง HTML card → canvas → PDF blob/base64
+async function generatePDFBase64(){
+  // inject render target (hidden off-screen)
+  let wrapper = document.getElementById('pdf-render-wrapper');
+  if(!wrapper){
+    wrapper = document.createElement('div');
+    wrapper.id = 'pdf-render-wrapper';
+    wrapper.style.cssText = 'position:fixed;left:-9999px;top:0;z-index:-1;';
+    document.body.appendChild(wrapper);
+  }
+  wrapper.innerHTML = buildPDFCardHTML();
+
+  const target = document.getElementById('pdf-render-target');
+  const canvas = await html2canvas(target, {
+    scale: 2,
+    useCORS: true,
+    logging: false,
+    backgroundColor: '#ffffff'
+  });
+
+  const imgW = 210; // A4 mm
+  const imgH = canvas.height * imgW / canvas.width;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: imgH > 297 ? 'portrait' : 'portrait', unit:'mm', format:'a4' });
+
+  // if content taller than A4, split into pages
+  const pageH = 297;
+  const totalPages = Math.ceil(imgH / pageH);
+  for(let p = 0; p < totalPages; p++){
+    if(p > 0) doc.addPage();
+    const srcY = p * pageH * canvas.width / imgW;
+    const srcH = Math.min(pageH * canvas.width / imgW, canvas.height - srcY);
+    const pageCanvas = document.createElement('canvas');
+    pageCanvas.width = canvas.width;
+    pageCanvas.height = srcH;
+    pageCanvas.getContext('2d').drawImage(canvas, 0, srcY, canvas.width, srcH, 0, 0, canvas.width, srcH);
+    const pageImg = pageCanvas.toDataURL('image/jpeg', 0.92);
+    const renderedH = srcH * imgW / canvas.width;
+    doc.addImage(pageImg, 'JPEG', 0, 0, imgW, renderedH);
+  }
+
+  wrapper.innerHTML = ''; // cleanup
+  return doc.output('datauristring').split(',')[1]; // pure base64
+}
+
+async function savePDF(){
+  const btn = document.getElementById('save-pdf-btn');
+  btn.disabled = true; btn.textContent = '⏳ กำลังสร้าง PDF...';
+  try {
+    const base64 = await generatePDFBase64();
+    // trigger download
+    const link = document.createElement('a');
+    link.href = 'data:application/pdf;base64,' + base64;
+    link.download = 'tax-plan-2569.pdf';
+    link.click();
+  } catch(e){
+    alert('เกิดข้อผิดพลาด: ' + e.message);
+    console.error(e);
+  } finally {
+    btn.disabled = false; btn.textContent = '📄 บันทึก PDF';
+  }
+}
+
+// ===== EXPORT: SEND EMAIL VIA GOOGLE APPS SCRIPT =====
+function buildEmailHTML(){
+  const r = lastResult;
+  const itemsRows = r.items.map(it =>
+    `<tr>
+      <td style="padding:7px 12px;border-bottom:1px solid #eee;font-size:13px;color:#333">${it.label}</td>
+      <td style="padding:7px 12px;border-bottom:1px solid #eee;font-size:13px;text-align:right;font-family:monospace;color:#8A6D1A;white-space:nowrap">${fmt(it.amount)} บาท</td>
+    </tr>`
+  ).join('');
+
+  const govBlock = r.govstimTotal > 0 ? `
+    <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:6px;padding:10px 14px;margin:12px 0">
+      <div style="font-size:12px;font-weight:600;color:#2e7d32;margin-bottom:4px">โครงการกระตุ้นเศรษฐกิจของรัฐ — รวม ${fmt(r.govstimTotal)} บาท</div>
+      ${r.easyereceipt>0?`<div style="font-size:12px;color:#388e3c">Easy e-Receipt: ${fmt(r.easyereceipt)} บาท</div>`:''}
+      ${r.thaidee>0?`<div style="font-size:12px;color:#388e3c">เที่ยวดีมีคืน: ${fmt(r.thaidee)} บาท</div>`:''}
+      ${r.govstimOther>0?`<div style="font-size:12px;color:#388e3c">โครงการรัฐอื่น ๆ: ${fmt(r.govstimOther)} บาท</div>`:''}
+    </div>` : '';
+
+  const tipsBlock = r.tips.length
+    ? r.tips.map(t=>`<li style="font-size:12px;color:#555;margin-bottom:4px">${t}</li>`).join('')
+    : `<li style="font-size:12px;color:#555">ใช้สิทธิลดหย่อนเต็มเพดานในส่วนที่กรอกไว้แล้ว</li>`;
+
+  return `
+<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f5f5f5;font-family:Sarabun,'IBM Plex Sans Thai',sans-serif">
+<div style="max-width:600px;margin:24px auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+  <div style="background:#1a1a1a;padding:24px 28px;border-bottom:3px solid #C9A227">
+    <div style="font-size:20px;font-weight:700;color:#fff">สรุปแผนวางแผนภาษี ปี 2569</div>
+    <div style="font-size:12px;color:#aaa;margin-top:4px">จัดทำเมื่อ ${r.date}</div>
+  </div>
+  <div style="padding:24px 28px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+      <div style="background:#fffbf0;border:1px solid #edd;border-radius:8px;padding:14px">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.05em">ภาษีที่ต้องชำระ</div>
+        <div style="font-size:22px;font-weight:700;color:#C9A227;margin-top:4px;font-family:monospace">${fmt(r.tax)}</div>
+        <div style="font-size:11px;color:#aaa">บาท</div>
+      </div>
+      <div style="background:#f1f8f4;border:1px solid #c8e6c9;border-radius:8px;padding:14px">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.05em">ประหยัดภาษีได้</div>
+        <div style="font-size:22px;font-weight:700;color:#2e7d32;margin-top:4px;font-family:monospace">${fmt(r.saved)}</div>
+        <div style="font-size:11px;color:#aaa">บาท</div>
+      </div>
+      <div style="border:1px solid #eee;border-radius:8px;padding:14px">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.05em">ลดหย่อนรวม</div>
+        <div style="font-size:22px;font-weight:700;color:#333;margin-top:4px;font-family:monospace">${fmt(r.totalDeduct)}</div>
+        <div style="font-size:11px;color:#aaa">บาท</div>
+      </div>
+      <div style="border:1px solid #eee;border-radius:8px;padding:14px">
+        <div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.05em">อัตราภาษีที่แท้จริง</div>
+        <div style="font-size:22px;font-weight:700;color:#333;margin-top:4px;font-family:monospace">${r.effRate.toFixed(2)}%</div>
+        <div style="font-size:11px;color:#aaa">ของเงินได้ทั้งปี</div>
+      </div>
+    </div>
+
+    <table style="width:100%;font-size:12px;color:#666;margin-bottom:16px;border-collapse:collapse">
+      <tr><td style="padding:4px 0">เงินได้รวมทั้งปี</td><td style="text-align:right;font-family:monospace;color:#333">${fmt(r.annualIncome)} บาท</td></tr>
+      <tr><td style="padding:4px 0">เงินได้สุทธิ</td><td style="text-align:right;font-family:monospace;color:#333">${fmt(r.netIncome)} บาท</td></tr>
+      <tr><td style="padding:4px 0">ลงทุนกองทุนรวม</td><td style="text-align:right;font-family:monospace;color:#333">${fmt(r.investTotal)} บาท</td></tr>
+    </table>
+
+    ${govBlock}
+
+    <div style="margin-bottom:16px">
+      <div style="font-size:12px;font-weight:600;color:#8A6D1A;border-bottom:2px solid #C9A227;padding-bottom:5px;margin-bottom:8px">รายการลดหย่อนที่ใช้</div>
+      <table style="width:100%;border-collapse:collapse">${itemsRows}</table>
+    </div>
+
+    ${r.tips.length ? `<div style="margin-bottom:16px">
+      <div style="font-size:12px;font-weight:600;color:#8A6D1A;border-bottom:2px solid #C9A227;padding-bottom:5px;margin-bottom:8px">โอกาสลดหย่อนเพิ่มเติม</div>
+      <ul style="margin:0;padding-left:18px">${tipsBlock}</ul>
+    </div>` : ''}
+
+    <div style="background:#f9f9f9;border-radius:6px;padding:12px 14px;margin-top:16px">
+      <div style="font-size:11px;color:#999;line-height:1.7">
+        📎 ไฟล์ PDF สรุปแผนภาษีแนบมาพร้อมอีเมลนี้<br>
+        ข้อมูลเพื่อการวางแผนเบื้องต้นเท่านั้น ไม่ใช่คำแนะนำทางภาษีหรือการลงทุน<br>
+        กรุณาตรวจสอบกับผู้เชี่ยวชาญก่อนการตัดสินใจ
+      </div>
+    </div>
+  </div>
+  <div style="background:#f5f5f5;padding:14px 28px;text-align:center;font-size:10px;color:#aaa">
+    Tax Planner 2569 · อัตราภาษีตามประกาศกรมสรรพากร ปีภาษี 2569
+  </div>
+</div>
+</body></html>`;
+}
+
+async function sendEmailPlan(){
+  const statusEl = document.getElementById('email-status');
+  statusEl.className = 'email-status show';
+  statusEl.classList.remove('ok','err');
+
+  const emailVal = document.getElementById('client-email').value.trim();
+  if(!emailVal || !emailVal.includes('@')){
+    statusEl.classList.add('err');
+    statusEl.textContent = 'กรุณากรอกอีเมลลูกค้าให้ถูกต้องก่อนส่ง';
+    return;
+  }
+
+  const r = lastResult;
+  const btn = document.getElementById('send-email-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ กำลังสร้าง PDF...';
+  statusEl.textContent = 'กำลังสร้าง PDF...';
+
+  let pdfBase64 = '';
+  try {
+    pdfBase64 = await generatePDFBase64();
+  } catch(e){
+    console.warn('PDF generation failed:', e);
+  }
+
+  statusEl.textContent = 'กำลังส่งอีเมล...';
+  btn.textContent = '⏳ กำลังส่ง...';
+
+  try {
+    const payload = {
+      to_email:  emailVal,
+      subject:   `สรุปแผนวางแผนภาษี 2569 — จัดทำเมื่อ ${r.date}`,
+      body:      buildEmailHTML(),
+      pdf_base64: pdfBase64,
+      file_name:  'tax-plan-2569.pdf'
+    };
+
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+
+    if(json.status === 'ok'){
+      statusEl.classList.add('ok');
+      statusEl.textContent = '✓ ส่งแผนพร้อม PDF เข้าอีเมล ' + emailVal + ' สำเร็จแล้ว';
+    } else {
+      throw new Error(json.message || 'unknown error');
+    }
+  } catch(err){
+    statusEl.classList.add('err');
+    statusEl.textContent = 'ส่งอีเมลไม่สำเร็จ — ' + err.message;
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📧 ส่งแผนพร้อมแนบ PDF';
+  }
+}
+</script>
+</body>
+</html>
